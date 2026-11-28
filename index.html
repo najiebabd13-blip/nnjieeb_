@@ -1,290 +1,463 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Beranda Portofolio - Najieb Abdurrahman</title>
-</head>
-<body>
-    
-    
-
-    <!-- ================= NAVIGASI UTAMA ================= -->
-    <table width="100%" border="0" cellpadding="15" cellspacing="0" bgcolor="#0A369D">
-        <tr>
-            <td width="40%">
-                <h2><font face="Arial" color="#FFFFFF">NAJIEB PORTFOLIO</font></h2>
-            </td>
-            <td width="60%" align="right">
-                <font face="Arial" size="3">
-                    <a href="puisi.html"><font color="#FFFFFF"><b><u>Puisi</u></b></font></a> &nbsp;&nbsp;&nbsp;&nbsp; 
-                    <a href="data.html"><font color="#FFFFFF">Tentang Saya</font></a> &nbsp;&nbsp;&nbsp;&nbsp; 
-                    <a href="kegiatan.html"><font color="#FFFFFF">kegiatan</font></a> &nbsp;&nbsp;&nbsp;&nbsp; 
-                    <a href="data2.html"><font color="#FFFFFF">Kontak</font></a>
-                    
-                </font>
-            </td>
-        </tr>
-    </table>
-
-    <!-- Teks Berjalan Menyambut Pengunjung -->
-    <marquee behavior="scroll" direction="left" scrollamount="6" bgcolor="#F0F4F8">
-        <font face="Arial" color="#0A369D" size="3">
-            <b>Selamat Datang!</b> Terima kasih telah berkunjung ke beranda portofolio digital saya. Selamat menjelajahi karya dan kegiatan saya di sini.
-        </font>
-    </marquee>
-    <!-- Tempatkan kode audio ini di mana saja di dalam tag <body> -->
-<audio id="bgMusic" loop>
-    <!-- Ganti URL/nama file di bawah dengan file lagu .mp3 Anda -->
-    <source src="mubaron zaujaha.mp3" type="audio/mpeg">
-    Browser Anda tidak mendukung elemen audio.
-</audio>
-
-<!-- Skrip JavaScript untuk memicu putar otomatis setelah interaksi pertama -->
-<script>
-    function playAudioOnInteraction() {
-        const audio = document.getElementById("bgMusic");
-        
-        // Memutar audio dan menghapus listener agar tidak berulang kali terpicu
-        audio.play().then(() => {
-            console.log("Audio berhasil diputar otomatis setelah interaksi.");
-            document.removeEventListener("click", playAudioOnInteraction);
-            document.removeEventListener("keydown", playAudioOnInteraction);
-            document.removeEventListener("touchstart", playAudioOnInteraction);
-        }).catch(error => {
-            console.log("Pemutaran tertunda oleh kebijakan browser:", error);
-        });
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Najieb Abdurrahman - Visual Storyteller</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
-    // Mendengarkan interaksi pertama pengguna di dalam website (klik, ketik, atau sentuh layar)
-    document.addEventListener("click", playAudioOnInteraction);
-    document.addEventListener("keydown", playAudioOnInteraction);
-    document.addEventListener("touchstart", playAudioOnInteraction);
-</script>
+    body {
+      background: linear-gradient(180deg, #fdfbf7 0%, #f5e6d8 100%);
+      color: #1f1a17;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
+    /* Keyframes Animasi */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-    <br><br><br>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-    <!-- ================= PROFIL UTAMA (LAYOUT SAMPING) ================= -->
-    <table width="85%" align="center" border="0" cellpadding="20" cellspacing="0">
-        <tr valign="middle">
-            <!-- Kolom Informasi Teks -->
-            <td width="60%">
-                <font face="Arial" color="#333333">
-                    <h1><font size="6" color="#0A369D">Halo, Saya Najieb Abdurrahman</font></h1>
-                    <h3>Pelajar & Kreator Konten Digital</h3>
-                    <hr align="left" width="150" size="4" color="#0A369D">
-                    <br>
-                    <p align="justify">
-                        Saya adalah seorang pelajar yang aktif, kreatif, dan memiliki ketertarikan mendalam di dunia teknologi, organisasi, serta dokumentasi visual. Melalui halaman ini, saya membagikan perjalanan pendidikan, karya, dan berbagai momen kegiatan berharga saya selama di Yogyakarta.
-                    </p>
-                    <br><br>
-                    
-                    <!-- ================= TOMBOL ANIMASI BERGERAK MEMANTUL ================= -->
-                    <table border="0" cellpadding="0" cellspacing="0">
-                        <tr>
-                            <td width="220">
-                                <marquee behavior="alternate" direction="left" scrollamount="4">
-                                    <a href="data.html">
-                                        <input type="button" value="Pelajari Tentang Saya ➡️" size="25">
-                                    </a>
-                                </marquee>
-                            </td>
-                        </tr>
-                    </table>
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
 
-                </font>
-            </td>
-            
-            <!-- Kolom Foto Profil Berbingkai -->
-            <td width="40%" align="center">
-                <table border="4" bordercolor="#0A369D" cellpadding="10" cellspacing="0">
-                    <tr>
-                        <td>
-                            <img src="Foto Profil Najieb.png" alt="Foto Profil Najieb" width="100%">
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-    </table>
+    @keyframes spinDiamond {
+      0%, 100% {
+        transform: rotate(45deg) scale(1);
+      }
+      50% {
+        transform: rotate(135deg) scale(1.2);
+      }
+    }
 
-    <br><br><br><br><hr color="#E0E0E0" width="85%"><br><br>
-            <!-- ==================== ANIMASI KARTU CARD BERGERAK MEMANTUL ==================== -->
-        <!-- Marquee pertama untuk gerak naik turun (vertikal) -->
-        <marquee behavior="alternate" direction="up" scrollamount="2" height="480" scrolldelay="50">
-            <!-- Marquee kedua untuk gerak kanan kiri (horizontal) -->
-            <marquee behavior="alternate" direction="left" scrollamount="2">
-                
-                <!-- STRUKTUR UTAMA KARTU CARD DIGITAL (BINGKAI NEON) -->
-                <table width="320" bgcolor="#0d0f1a" border="0" cellpadding="20" cellspacing="0" style="border: 3px solid #7f56d9; border-radius: 20px; box-shadow: 0 0 25px rgba(34, 211, 238, 0.4);">
-                    
-                    <!-- Bagian Atas Kartu (Header Label) -->
-                    <tr>
-                        <td align="center" style="border-bottom: 1px dashed rgba(255,255,255,0.15); padding-bottom: 15px;">
-                            <font face="Arial" size="2" color="#22d3ee"><b>DIGITAL IDENTITY CARD</b></font>
-                        </td>
-                    </tr>
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 25px 30px;
+      animation: fadeInDown 0.8s ease forwards;
+    }
 
-                    <!-- Bagian Tengah Kartu (Foto Profil) -->
-                    <tr>
-                        <td align="center" valign="middle" style="padding-top: 20px; padding-bottom: 20px;">
-                            <!-- Frame Foto berbingkai Biru Sian -->
-                            <table border="0" cellpadding="0" cellspacing="0" style="border: 2px solid #22d3ee; border-radius: 12px; overflow: hidden;">
-                                <tr>
-                                    <td>
-                                        <!-- Gambar placeholder logo N, bisa kamu ganti ke link foto wajah asli kamu -->
-                                        <img src="AI.jpg" alt="Foto Najieb" width="220" height="240" style="display: block;">
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      text-decoration: none;
+      color: #1f1a17;
+    }
 
-                    <!-- Bagian Bawah Kartu (Biodata Singkat) -->
-                    <tr>
-                        <td align="center">
-                            <font face="Arial, Helvetica, sans-serif">
-                                <h3 style="margin: 0; padding: 0;"><font color="#ffffff">Najieb Abdurrahman</font></h3>
-                                <p style="margin: 5px 0 0 0; padding: 0;"><font color="#a78bfa" size="2"><b>Digital Content Creator</b></font></p>
-                                <hr width="60" size="2" color="#22d3ee" style="margin: 10px auto;">
-                                <p style="margin: 0; padding: 0;"><font color="#94a3b8" size="1">📍 Cilacap,Jawa Tengah Indoneisa</font></p>
-                            </font>
-                        </td>
-                    </tr>
-                    
-                </table>
+    .logo-diamond {
+      width: 10px;
+      height: 10px;
+      background-color: #c85a32;
+      transform: rotate(45deg);
+      animation: spinDiamond 4s infinite ease-in-out;
+    }
 
-            </marquee>
-        </marquee>
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
 
-    <!-- ================= SEKSI MENU / LAYANAN ================= -->
-    <table width="100%" border="0" cellpadding="10" cellspacing="0">
-        <tr>
-            <td align="center">
-                <h2><font face="Arial" color="#0A369D">Jelajahi Menu Utama</font></h2>
-                <br>
-            </td>
-        </tr>
-    </table>
+    nav a {
+      text-decoration: none;
+      color: #5c534e;
+      font-size: 15px;
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 5px;
+      transition: color 0.3s ease;
+    }
 
-    <table width="85%" align="center" border="0" cellpadding="15" cellspacing="15">
-        <tr valign="top">
-            <!-- Menu 1 -->
-            <td width="33%">
-                <table width="100%" border="1" bordercolor="#CCCCCC" cellpadding="15" cellspacing="0">
-                    <tr>
-                        <td align="center">
-                            <h3><font face="Arial" color="#0A369D">Tentang Saya</font></h3>
-                            <p><font face="Arial" size="2">Melihat latar belakang pendidikan, pengalaman berorganisasi, serta visi misi hidup saya.</font></p>
-                            <br>
-                            <!-- Tombol Animasi Naik Turun di Dalam Kotak -->
-                            <marquee behavior="alternate" direction="up" scrollamount="2" height="40">
-                                <a href="data.html"><input type="button" value="OPEN"></a>
-                            </marquee>
-                        </td>
-                    </tr>
-                </table>
-            </td>
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #c85a32;
+      transition: width 0.3s ease;
+    }
 
-            <!-- Menu 2 -->
-            <td width="34%">
-                <table width="100%" border="1" bordercolor="#CCCCCC" cellpadding="15" cellspacing="0">
-                    <tr>
-                        <td align="center">
-                            <h3><font face="Arial" color="#0A369D">Galeri Foto</font></h3>
-                            <p><font face="Arial" size="2">Dokumentasi kegiatan seru, rihlah, perlombaan, dan momen kebersamaan di asrama.</font></p>
-                            <br>
-                            <!-- Tombol Animasi Naik Turun di Dalam Kotak -->
-                            <marquee behavior="alternate" direction="up" scrollamount="2" height="40">
-                                <a href="foto.html"><input type="button" value="OPEN"></a>
-                            </marquee>
-                        </td>
-                    </tr>
-                </table>
-            </td>
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
 
-            <!-- Menu 3 -->
-            <td width="33%">
-                <table width="100%" border="1" bordercolor="#CCCCCC" cellpadding="15" cellspacing="0">
-                    <tr>
-                        <td align="center">
-                            <h3><font face="Arial" color="#0A369D">Hubungi Saya</font></h3>
-                            <p><font face="Arial" size="2">Mari jalin silaturahmi, berkolaborasi dalam projek, atau sekadar menyapa melalui kontak resmi.</font></p>
-                            <br>
-                            <!-- Tombol Animasi Naik Turun di Dalam Kotak -->
-                            <marquee behavior="alternate" direction="up" scrollamount="2" height="40">
-                                <a href="email.html"><input type="button" value="OPEN"></a>
-                            </marquee>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <!-- Menu 1 -->
-            <td width="33%">
-                <table width="100%" border="1" bordercolor="#CCCCCC" cellpadding="15" cellspacing="0">
-                    <tr>
-                        <td align="center">
-                            <h3><font face="Arial" color="#0A369D">Taisirurahman Boarding School Purbalinga</font></h3>
-                            <p><font face="Arial" size="2">Curug Gomblang,Banyumas,Jawa Tengah</font></p>
-                            <br>
-                            <!-- Tombol Animasi Naik Turun di Dalam Kotak -->
-                            <marquee behavior="alternate" direction="up" scrollamount="2" height="40">
-                                <a href="tabs.html"><input type="button" value="OPEN"></a>
-                            </marquee>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-            
+    nav a:hover, nav a.active {
+      color: #1f1a17;
+      font-weight: 600;
+    }
 
-            <!-- Menu 2 -->
-            <td width="34%">
-                <table width="100%" border="1" bordercolor="#CCCCCC" cellpadding="15" cellspacing="0">
-                    <tr>
-                        <td align="center">
-                            <h3><font face="Arial" color="#0A369D">Hasil Karya Foto Dan Video</font></h3>
-                            <p><font face="Arial" size="2">Hasil Editing Foto maupun Videos</font></p>
-                            <br>
-                            <!-- Tombol Animasi Naik Turun di Dalam Kotak -->
-                            <marquee behavior="alternate" direction="up" scrollamount="2" height="40">
-                                <a href="karya.html"><input type="button" value="OPEN"></a>
-                            </marquee>
-                        </td>
-                    </tr>
-                </table>
-            </td>
+    /* Dropdown Galeri */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
 
-            <!-- Menu 3 -->
-            <td width="33%">
-                <table width="100%" border="1" bordercolor="#CCCCCC" cellpadding="15" cellspacing="0">
-                    <tr>
-                        <td align="center">
-                            <h3><font face="Arial" color="#0A369D">MOMENTS</font></h3>
-                            <p><font face="Arial" size="2">Kenangan Foto Masa Kecil Ketika Itu Saya Menggunakan Baju Berwarna Hijau</font></p>
-                            <br>
-                            <!-- Tombol Animasi Naik Turun di Dalam Kotak -->
-                            <marquee behavior="alternate" direction="up" scrollamount="2" height="40">
-                                <a href="kecil.html"><input type="button" value="OPEN"></a>
-                            </marquee>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        
+    .dropdown-content {
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      position: absolute;
+      background-color: #ffffff;
+      min-width: 190px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border-radius: 10px;
+      padding: 8px 0;
+      z-index: 10;
+      top: 100%;
+      left: 0;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown:hover .dropdown-content {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 18px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .dropdown-content a::after {
+      display: none;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #fdf6f0;
+      color: #c85a32;
+      padding-left: 22px;
+    }
+
+    .btn-primary {
+      background-color: #c85a32;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      display: inline-block;
+      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #b04b26;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(200, 90, 50, 0.25);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1150px;
+      margin: 30px auto 0;
+      padding: 20px 30px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+    }
+
+    .hero-text {
+      flex: 1.1;
+    }
+
+    .hero-text h1 {
+      font-size: 52px;
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: #1f1a17;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-text h1 span {
+      color: #c85a32;
+    }
+
+    .hero-text p {
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: #5c534e;
+      margin-bottom: 35px;
+      max-width: 500px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.6s forwards;
+    }
+
+    .btn-secondary {
+      background-color: #f3e8dd;
+      color: #1f1a17;
+      padding: 12px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      border: 1px solid #e5d5c5;
+      display: inline-block;
+      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #eadaca;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Hero Image Card */
+    .hero-image-wrapper {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeInUp 0.9s ease 0.5s forwards;
+    }
+
+    .image-card {
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 4 / 3.4;
+      background-color: #dcdcdc;
+      border-radius: 20px;
+      border: 6px solid #ffffff;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      position: relative;
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .image-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .badge {
+      position: absolute;
+      bottom: -14px;
+      left: 24px;
+      background-color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1f1a17;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-image-wrapper:hover .badge {
+      transform: translateY(-4px);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #c85a32;
+      border-radius: 50%;
+    }
+
+    /* Bagian Statistik Tambahan (Sesuai Gambar Baru) */
+    .stats-section {
+      max-width: 1150px;
+      margin: 25px auto 50px;
+      padding: 0 30px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.8s forwards;
+    }
+
+    .stat-card {
+      background-color: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 22px 24px;
+      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      background-color: #ffffff;
+      box-shadow: 0 12px 24px rgba(31, 26, 23, 0.06);
+    }
+
+    .stat-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1f1a17;
+      margin-bottom: 6px;
+    }
+
+    .stat-card p {
+      font-size: 13.5px;
+      color: #6e645f;
+      font-weight: 500;
+    }
+
+    /* Responsif HP & Tablet */
+    @media (max-width: 850px) {
+      header {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      .hero {
+        flex-direction: column;
+        text-align: left;
+      }
+      .hero-text h1 {
+        font-size: 38px;
+      }
+      .stats-section {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-section {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi Atas -->
+  <header>
+    <a href="index.html" class="logo">
+      <span class="logo-diamond"></span>
+      Najieb Abdurrahman
+    </a>
+
+    <nav>
+      <a href="index.html" class="active">Beranda</a>
+      
+      <div class="dropdown">
+        <a href="foto.html">Galeri ▾</a>
+        <div class="dropdown-content">
+          <a href="video.html">Kegiatan Binbaz (Video)</a>
+          <a href="foto.html">Galeri Foto</a>
+        </div>
+      </div>
+
+      <a href="tentang.html">Tentang</a>
+    </nav>
+
+    <a href="email saya.html" class="btn-primary">Hubungi Saya</a>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="hero">
+    <div class="hero-text">
+      <h1>Menangkap <span>cerita jujur</span> lewat bingkai foto dan gerak video.</h1>
+      <p>
+        Halo, saya Najieb Abdurrahman. Saya membantu mengabadikan momen personal, dinamika keseharian kota, dan kehangatan keluarga ke dalam karya visual yang sederhana namun bermakna.
+      </p>
+      
+      <div class="hero-buttons">
+        <a href="galeri.html" class="btn-primary">Jelajahi Galeri ▾</a>
+        <a href="hubungi saya.html" class="btn-secondary">Hubungi Saya</a>
+      </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+      <div class="image-card">
+        <img src="me.jpg" alt="Najieb Abdurrahman">
+      </div>
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Visual Storyteller • Cilacap
+      </div>
+    </div>
+  </main>
+
+  <!-- Bagian Statistik / Info 4 Kolom -->
+  <section class="stats-section">
+    <div class="stat-card">
+      <h3>2+ Tahun</h3>
+      <p>Pengalaman Dokumentasi</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>5+ Karya</h3>
+      <p>Proyek Foto &amp; Video</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Cilacap, ID</h3>
    
-    <!-- ================= FOOTER ================= -->
-    <table width="100%" border="0" cellpadding="20" cellspacing="0" bgcolor="#333333">
-        <tr>
-            <td align="center">
-                <font face="Arial" color="#FFFFFF" size="2">
-                    © 2026 Najieb Abdurrahman. Hak Cipta Dilindungi Undang-Undang.<br>
-                    <small>Dibuat murni menggunakan HTML Standar tanpa CSS & JavaScript.</small>
-                </font>
-            </td>
-        </tr>
-    </table>
+      <p>Basis Domisili &amp; Studio</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Foto &amp; Video</h3>
+      <p>Karya Visual Terpilih</p>
+    </div>
+  </section>
 
 </body>
 </html>
